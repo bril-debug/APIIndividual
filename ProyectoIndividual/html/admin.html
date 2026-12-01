@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TCG PokéShop — Administrador</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body onload="iniciarPanelAdmin()">
+  <nav class="barra-nav">
+    <div class="contenedor barra-nav-contenido">
+      <span class="marca-nav">TCG PokéShop — Panel Administrador</span>
+      <div class="acciones-nav">
+        <span id="infoSesion" class="info-sesion"></span>
+        <button type="button" class="boton boton-claro boton-sm" onclick="cerrarSesion()">
+          Cerrar sesión
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="contenedor">
+    <div id="msgAdmin" class="alerta oculto" role="alert" aria-live="polite"></div>
+
+    <section class="tarjeta">
+      <div class="encabezado-tarjeta">
+        <h1 class="titulo-seccion">Alta / Edición de carta</h1>
+        <button type="button" class="boton boton-info boton-sm" onclick="importarCartasAPI()">
+          Importar cartas de TCGdex API
+        </button>
+      </div>
+
+      <form class="formulario-grid" onsubmit="guardarCarta(event)">
+        <input type="hidden" id="cartaId" />
+
+        <div class="campo span-2">
+          <label for="cartaNombre">Nombre</label>
+          <input type="text" id="cartaNombre" class="entrada" required />
+        </div>
+
+        <div class="campo">
+          <label for="cartaRareza">Rareza</label>
+          <select id="cartaRareza" class="entrada">
+            <option value="Common">Common</option>
+            <option value="Uncommon">Uncommon</option>
+            <option value="Rare">Rare</option>
+            <option value="Ultra Rare">Ultra Rare</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="cartaPrecio">Precio</label>
+          <input type="number" id="cartaPrecio" class="entrada" min="1" step="0.5" required />
+        </div>
+
+        <div class="campo">
+          <label for="cartaStock">Stock</label>
+          <input type="number" id="cartaStock" class="entrada" min="0" required />
+        </div>
+
+        <div class="campo span-2">
+          <label for="cartaImagen">URL Imagen (opcional)</label>
+          <input type="url" id="cartaImagen" class="entrada" />
+        </div>
+
+        <div class="campo acciones-form">
+          <button type="submit" class="boton boton-exito">Guardar</button>
+          <button type="button" class="boton boton-secundario" onclick="limpiarFormularioCarta()">
+            Limpiar
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="tarjeta">
+      <h2 class="titulo-seccion">Catálogo de cartas (CRUD)</h2>
+      <div class="tabla-responsive">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Carta</th>
+              <th>Rareza</th>
+              <th>Precio</th>
+              <th>Stock</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tablaCartasAdmin"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="tarjeta">
+      <h2 class="titulo-seccion">Facturas generadas</h2>
+      <div class="tabla-responsive">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Folio</th>
+              <th>Usuario</th>
+              <th>Fecha</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="tablaFacturasAdmin"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/app.js"></script>
+</body>
+</html>

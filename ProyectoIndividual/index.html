@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TCG PokéShop — Login</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="pagina-login" onload="saltarLoginSiAutenticado()">
+  <main class="contenedor-login">
+    <section class="tarjeta-login" aria-labelledby="titulo-login">
+      <h1 id="titulo-login" class="titulo-login">Iniciar sesión — TCG PokéShop</h1>
+      <p class="ayuda-login">
+        Admin: <strong>admin</strong> / <strong>123</strong><br />
+        Usuario final: <strong>entrenador</strong> / <strong>123</strong>
+      </p>
+
+      <div id="errorMsg" class="alerta alerta-error oculto" role="alert" aria-live="polite">
+        Usuario o contraseña incorrectos.
+      </div>
+
+      <form class="formulario-login" onsubmit="iniciarSesion(event)">
+        <div class="campo">
+          <label for="inputUser">Usuario</label>
+          <input type="text" id="inputUser" class="entrada" required />
+        </div>
+
+        <div class="campo">
+          <label for="inputPass">Contraseña</label>
+          <input type="password" id="inputPass" class="entrada" required />
+        </div>
+
+        <button type="submit" class="boton boton-primario">Entrar</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

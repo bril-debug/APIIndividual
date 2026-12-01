@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TCG PokéShop — Usuario Final</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body onload="iniciarPanelUsuario()">
+  <nav class="barra-nav">
+    <div class="contenedor barra-nav-contenido">
+      <span class="marca-nav">TCG PokéShop — Tienda</span>
+      <div class="acciones-nav">
+        <span id="infoSesion" class="info-sesion"></span>
+        <button type="button" class="boton boton-claro boton-sm" onclick="cerrarSesion()">
+          Cerrar sesión
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="contenedor">
+    <div id="msgUsuario" class="alerta oculto" role="alert" aria-live="polite"></div>
+
+    <section class="seccion-catalogo">
+      <h1 class="titulo-seccion">Cartas disponibles</h1>
+      <div id="gridCartasUsuario" class="grid-cartas"></div>
+    </section>
+
+    <section class="dos-columnas">
+      <div class="tarjeta">
+        <h2 class="titulo-seccion">Mi carrito</h2>
+        <div class="tabla-responsive">
+          <table class="tabla">
+            <thead>
+              <tr>
+                <th>Carta</th>
+                <th>Cant.</th>
+                <th>Subtotal</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="tablaCarrito"></tbody>
+          </table>
+        </div>
+        <p class="total-texto">Total con 16% IVA: $<span id="totalCarrito">0.00</span></p>
+        <button type="button" class="boton boton-exito" onclick="comprarYGenerarFactura()">
+          Comprar y generar factura
+        </button>
+      </div>
+
+      <div class="tarjeta">
+        <h2 class="titulo-seccion">Factura</h2>
+        <div id="detalleFactura">
+          <p class="texto-muted">Aún no has generado una factura.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/app.js"></script>
+</body>
+</html>

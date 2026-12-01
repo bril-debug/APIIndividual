@@ -1,0 +1,428 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background-color: #f3f4f6;
+  color: #1f2937;
+  line-height: 1.5;
+}
+
+.oculto {
+  display: none !important;
+}
+
+.texto-muted {
+  color: #6b7280;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* --- Barra de navegación --- */
+.barra-nav {
+  background-color: #111827;
+  color: #ffffff;
+  padding: 14px 0;
+  margin-bottom: 24px;
+}
+
+.barra-nav-contenido {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.marca-nav {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.acciones-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.info-sesion {
+  font-size: 0.875rem;
+  color: #d1d5db;
+}
+
+/* --- Contenedores y tarjetas --- */
+.contenedor {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 18px 28px;
+}
+
+.tarjeta {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.encabezado-tarjeta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.titulo-seccion {
+  margin: 0 0 14px;
+  font-size: 1.15rem;
+}
+
+.encabezado-tarjeta .titulo-seccion {
+  margin-bottom: 0;
+}
+
+/* --- Login --- */
+.pagina-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.contenedor-login {
+  width: 100%;
+  max-width: 420px;
+}
+
+.tarjeta-login {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 28px 24px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+}
+
+.titulo-login {
+  margin: 0 0 8px;
+  font-size: 1.4rem;
+}
+
+.ayuda-login {
+  margin: 0 0 18px;
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+.formulario-login {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* --- Formularios y campos --- */
+.formulario-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo.span-2 {
+  grid-column: span 2;
+}
+
+.acciones-form {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.campo label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.entrada {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #1f2937;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.entrada:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* --- Botones --- */
+.boton {
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.boton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.boton:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.boton-sm {
+  padding: 6px 10px;
+  font-size: 0.82rem;
+}
+
+.boton-primario {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.boton-primario:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+.boton-exito {
+  background-color: #16a34a;
+  color: #ffffff;
+}
+
+.boton-exito:hover:not(:disabled) {
+  background-color: #15803d;
+}
+
+.boton-advertencia {
+  background-color: #eab308;
+  color: #111827;
+}
+
+.boton-advertencia:hover:not(:disabled) {
+  background-color: #ca8a04;
+}
+
+.boton-peligro {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.boton-peligro:hover:not(:disabled) {
+  background-color: #b91c1c;
+}
+
+.boton-info {
+  background-color: #0284c7;
+  color: #ffffff;
+}
+
+.boton-info:hover:not(:disabled) {
+  background-color: #0369a1;
+}
+
+.boton-secundario {
+  background-color: #6b7280;
+  color: #ffffff;
+}
+
+.boton-secundario:hover:not(:disabled) {
+  background-color: #4b5563;
+}
+
+.boton-claro {
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid #9ca3af;
+}
+
+.boton-claro:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* --- Alertas --- */
+.alerta {
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+  border: 1px solid transparent;
+}
+
+.alerta-error {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border-color: #fca5a5;
+}
+
+.alerta-exito {
+  background-color: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
+}
+
+.alerta-advertencia {
+  background-color: #fef3c7;
+  color: #92400e;
+  border-color: #fcd34d;
+}
+
+.alerta-info {
+  background-color: #e0f2fe;
+  color: #075985;
+  border-color: #7dd3fc;
+}
+
+/* --- Tablas --- */
+.tabla-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.tabla th,
+.tabla td {
+  padding: 10px;
+  border: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+.tabla thead th {
+  background-color: #f9fafb;
+  font-weight: 700;
+}
+
+/* --- Catálogo y columnas en usuario.html --- */
+.seccion-catalogo {
+  margin-bottom: 24px;
+}
+
+.grid-cartas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.carta-item {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.carta-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+.carta-img {
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+  background-color: #f8f9fa;
+  padding: 8px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.carta-titulo {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.carta-precio {
+  font-weight: 700;
+  margin: 6px 0 2px;
+}
+
+.dos-columnas {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.total-texto {
+  font-weight: 700;
+  margin: 12px 0;
+}
+
+.resumen-factura {
+  text-align: right;
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+/* --- Responsividad --- */
+@media (max-width: 900px) {
+  .grid-cartas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .formulario-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .grid-cartas,
+  .dos-columnas,
+  .formulario-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .campo.span-2,
+  .acciones-form {
+    grid-column: span 1;
+  }
+}
+
+/* --- Impresión de factura --- */
+@media print {
+  .barra-nav,
+  #msgUsuario,
+  .seccion-catalogo,
+  .dos-columnas > .tarjeta:first-child,
+  #detalleFactura button {
+    display: none !important;
+  }
+
+  .dos-columnas {
+    display: block;
+  }
+
+  .dos-columnas > .tarjeta:last-child {
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+}
